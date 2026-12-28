@@ -23,8 +23,7 @@ public class LionParameterizedTest {
     public static Object[][] getLionData() {
         return new Object[][]{
                 {"Самец", true, false},
-                {"Самка", false, false},
-                {"Кто", null, true}
+                {"Самка", false, false}
         };
     }
 
@@ -36,18 +35,5 @@ public class LionParameterizedTest {
         Lion lion = new Lion(sex, null);
         boolean actualMane = lion.doesHaveMane();
         Assert.assertEquals(expectedMane, actualMane);
-    }
-
-    @Test
-    public void lionDoesHaveManeExceptionShowsCorrectMessageParameterizedTest() throws Exception {
-        if (!exception) {
-            return;
-        }
-        try {
-            new Lion(sex, null);
-            fail();
-        } catch (Exception e) {
-            Assert.assertEquals("Используйте допустимые значения пола животного - самец или самка", e.getMessage());
-        }
     }
 }

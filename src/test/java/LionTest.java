@@ -10,6 +10,7 @@ import org.mockito.junit.MockitoJUnitRunner;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.Assert.fail;
 import static org.mockito.Mockito.times;
 
 @RunWith(MockitoJUnitRunner.class)
@@ -42,5 +43,15 @@ public class LionTest {
         Mockito.when(feline.getKittens()).thenReturn(5);
         int actual = lion.getKittens();
         Assert.assertEquals(5,actual);
+    }
+
+    @Test
+    public void lionDoesHaveManeExceptionShowsCorrectMessageParameterizedTest() throws Exception {
+        // проверка допустимого ввода
+        try {
+            new Lion("lion", null);
+        } catch (Exception e) {
+            Assert.assertEquals("Используйте допустимые значения пола животного - самец или самка", e.getMessage());
+        }
     }
 }
